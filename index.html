@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Shristi Chandel — Electronics & Communication Engineer</title>
+<meta name="description" content="Portfolio of Shristi Chandel — Electronics & Communication Engineering graduate working across analog circuit design, embedded systems, and technical content." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230A1120'/><path d='M15 55 Q30 25 50 55 T85 55' stroke='%233FE0E8' stroke-width='8' fill='none' stroke-linecap='round'/></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-950:#060911;
+    --navy-900:#0A1120;
+    --navy-800:#101B30;
+    --navy-700:#1B2A46;
+    --navy-600:#2A3D5E;
+    --cyan:#3FE0E8;
+    --cyan-dim:#1E8C91;
+    --cyan-glow: rgba(63,224,232,.35);
+    --gold:#E8B84B;
+    --gold-dim:#9C7A34;
+    --ink-hi:#F3F6FC;
+    --ink-mid:#AAB6CC;
+    --ink-low:#63708C;
+    --font-display:'Fraunces', Georgia, serif;
+    --font-mono:'IBM Plex Mono', 'Courier New', monospace;
+    --font-body:'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --gutter: clamp(1.25rem, 5vw, 4rem);
+    --radius: 10px;
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--navy-950);
+    color:var(--ink-mid);
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{ max-width:100%; display:block; }
+  a{ color:inherit; text-decoration:none; }
+  ul{ margin:0; padding:0; list-style:none; }
+  h1,h2,h3,h4{ font-family:var(--font-display); color:var(--ink-hi); margin:0; font-weight:600; }
+  p{ margin:0; }
+
+  :focus-visible{ outline:2px solid var(--cyan); outline-offset:3px; border-radius:2px; }
+
+  .container{
+    max-width:1180px;
+    margin-inline:auto;
+    padding-inline:var(--gutter);
+  }
+
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:.72rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--cyan);
+  }
+
+  .designator{
+    display:inline-flex;
+    align-items:center;
+    font-family:var(--font-mono);
+    font-size:.72rem;
+    letter-spacing:.1em;
+    color:var(--gold);
+    border:1px solid var(--gold-dim);
+    border-radius:4px;
+    padding:.2rem .55rem;
+    margin-bottom:1rem;
+  }
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    padding:1.1rem var(--gutter);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:transparent;
+    border-bottom:1px solid transparent;
+    transition:background .3s ease, border-color .3s ease, backdrop-filter .3s ease;
+  }
+  .nav.scrolled{
+    background:rgba(6,9,17,.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--navy-700);
+  }
+  .nav-mark{
+    font-family:var(--font-mono);
+    font-weight:600;
+    color:var(--gold);
+    border:1px solid var(--gold-dim);
+    border-radius:6px;
+    padding:.25rem .55rem;
+    font-size:.85rem;
+    letter-spacing:.05em;
+  }
+  .nav-links{
+    display:flex;
+    gap:2rem;
+    font-family:var(--font-mono);
+    font-size:.78rem;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+  }
+  .nav-links a{
+    color:var(--ink-mid);
+    position:relative;
+    padding-bottom:4px;
+    transition:color .2s ease;
+  }
+  .nav-links a::after{
+    content:'';
+    position:absolute;
+    left:0; bottom:0;
+    width:0; height:1px;
+    background:var(--cyan);
+    transition:width .25s ease;
+  }
+  .nav-links a:hover, .nav-links a.active{ color:var(--ink-hi); }
+  .nav-links a.active::after, .nav-links a:hover::after{ width:100%; }
+
+  .nav-toggle{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding:8px;
+  }
+  .nav-toggle span{
+    width:22px; height:2px; background:var(--ink-hi); display:block; transition:transform .25s ease, opacity .25s ease;
+  }
+
+  .mobile-menu{
+    position:fixed; inset:0;
+    background:var(--navy-950);
+    z-index:99;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:2rem;
+    font-family:var(--font-mono);
+    font-size:1.1rem;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    transform:translateY(-100%);
+    transition:transform .35s ease;
+  }
+  .mobile-menu.open{ transform:translateY(0); }
+  .mobile-menu a{ color:var(--ink-hi); }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+    padding-top:5rem;
+  }
+  .hero::before{
+    content:'';
+    position:absolute; inset:0;
+    background-image: radial-gradient(circle, var(--navy-700) 1px, transparent 1px);
+    background-size:26px 26px;
+    opacity:.35;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 80%);
+  }
+  .hero-bg{
+    position:absolute; inset:0;
+    z-index:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    -webkit-mask-image: linear-gradient(to right, transparent, black 18%, black 82%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 18%, black 82%, transparent);
+  }
+  .hero-bg svg{ width:100%; max-width:1400px; height:auto; opacity:.9; }
+  .wave-primary{ animation: drift 14s linear infinite; }
+  .wave-secondary{ animation: drift 22s linear infinite reverse; }
+  @keyframes drift{
+    0%{ stroke-dashoffset:0; }
+    100%{ stroke-dashoffset:-1000; }
+  }
+
+  .hero-content{ position:relative; z-index:1; }
+  .status-line{
+    font-family:var(--font-mono);
+    font-size:.78rem;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--cyan);
+    display:flex;
+    align-items:center;
+    gap:.5rem;
+    margin-bottom:1.5rem;
+  }
+  .status-dot{
+    width:7px; height:7px; border-radius:50%;
+    background:var(--cyan);
+    box-shadow:0 0 8px 2px var(--cyan-glow);
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{ opacity:1; }
+    50%{ opacity:.35; }
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 5vw + 1rem, 5.4rem);
+    line-height:1.02;
+    letter-spacing:-.01em;
+    max-width:16ch;
+  }
+  .hero-role{
+    font-family:var(--font-mono);
+    color:var(--ink-low);
+    font-size:clamp(.85rem, 1vw + .6rem, 1.05rem);
+    margin-top:.9rem;
+    letter-spacing:.02em;
+  }
+  .hero-sub{
+    font-size:clamp(1.05rem, .5vw + 1rem, 1.3rem);
+    color:var(--ink-mid);
+    max-width:44ch;
+    margin-top:1.6rem;
+    font-weight:300;
+  }
+  .hero-cta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:1rem;
+    margin-top:2.4rem;
+  }
+  .btn{
+    font-family:var(--font-mono);
+    font-size:.82rem;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    padding:.85rem 1.5rem;
+    border-radius:6px;
+    display:inline-flex;
+    align-items:center;
+    gap:.5rem;
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+    cursor:pointer;
+    border:1px solid transparent;
+  }
+  .btn-primary{
+    background:var(--gold);
+    color:var(--navy-950);
+    font-weight:600;
+  }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 8px 24px -8px rgba(232,184,75,.5); }
+  .btn-ghost{
+    border-color:var(--cyan-dim);
+    color:var(--cyan);
+  }
+  .btn-ghost:hover{ background:rgba(63,224,232,.08); border-color:var(--cyan); transform:translateY(-2px); }
+
+  .hero-meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:.6rem 1.6rem;
+    margin-top:3rem;
+    font-family:var(--font-mono);
+    font-size:.78rem;
+    color:var(--ink-low);
+  }
+  .hero-meta span{ position:relative; }
+  .hero-meta span:not(:last-child)::after{
+    content:'·';
+    position:absolute;
+    right:-1.1rem;
+    color:var(--navy-600);
+  }
+
+  /* ---------- HERO PORTRAIT ---------- */
+  .hero-content{
+    display:grid;
+    grid-template-columns:1.2fr .8fr;
+    align-items:center;
+    gap:clamp(2rem, 5vw, 4rem);
+  }
+  .hero-portrait{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+  }
+  .hero-portrait img{
+    width:clamp(220px, 20vw, 320px);
+    height:clamp(220px, 20vw, 320px);
+    object-fit:cover;
+    object-position:center top;
+    border-radius:50%;
+    border:3px solid var(--cyan-dim);
+    box-shadow:0 0 40px -5px var(--cyan-glow), 0 0 80px -15px rgba(63,224,232,.12);
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .hero-portrait img:hover{
+    transform:scale(1.03);
+    box-shadow:0 0 50px -5px var(--cyan-glow), 0 0 100px -15px rgba(63,224,232,.18);
+  }
+
+  /* ---------- ABOUT PORTRAIT ---------- */
+  .about-sidebar{ display:flex; flex-direction:column; gap:1.5rem; }
+  .about-portrait img{
+    width:100%;
+    aspect-ratio:3/4;
+    object-fit:cover;
+    object-position:center top;
+    border-radius:var(--radius);
+    border:1px solid var(--navy-700);
+    transition:border-color .3s ease;
+  }
+  .about-portrait img:hover{ border-color:var(--cyan-dim); }
+
+  /* ---------- SECTIONS ---------- */
+  .section{
+    padding:clamp(4rem, 9vw, 7.5rem) 0;
+    scroll-margin-top:5rem;
+    position:relative;
+  }
+  .section.alt{ background:var(--navy-900); }
+  .section-head{ margin-bottom:3rem; max-width:60ch; }
+  .section-head h2{ font-size:clamp(1.9rem, 3vw, 2.7rem); }
+
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in-view{ opacity:1; transform:translateY(0); }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:clamp(2rem, 5vw, 5rem);
+    align-items:start;
+  }
+  .about-text{ font-size:1.08rem; color:var(--ink-mid); }
+  .about-text p + p{ margin-top:1.2rem; }
+  .about-text strong{ color:var(--ink-hi); font-weight:600; }
+
+  .spec-sheet{
+    border:1px solid var(--navy-700);
+    border-radius:var(--radius);
+    background:var(--navy-900);
+    overflow:hidden;
+  }
+  .about .spec-sheet{ background:var(--navy-950); }
+  .spec-row{
+    display:grid;
+    grid-template-columns:38% 1fr;
+    gap:1rem;
+    padding:1rem 1.25rem;
+    border-bottom:1px solid var(--navy-700);
+  }
+  .spec-row:last-child{ border-bottom:none; }
+  .spec-row dt{
+    font-family:var(--font-mono);
+    font-size:.7rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--ink-low);
+  }
+  .spec-row dd{ margin:0; color:var(--ink-hi); font-size:.92rem; }
+
+  /* ---------- TIMELINE ---------- */
+  .timeline{ position:relative; padding-left:2.6rem; max-width:820px; }
+  .timeline::before{
+    content:'';
+    position:absolute;
+    left:.45rem;
+    top:.4rem;
+    bottom:.4rem;
+    width:2px;
+    background:linear-gradient(var(--cyan-dim), var(--navy-700) 85%);
+  }
+  .timeline-item{ position:relative; padding-bottom:3rem; }
+  .timeline-item:last-child{ padding-bottom:0; }
+  .timeline-node{
+    position:absolute;
+    left:-2.6rem;
+    top:.3rem;
+    width:14px; height:14px;
+    border-radius:50%;
+    background:var(--navy-950);
+    border:2px solid var(--cyan);
+    box-shadow:0 0 0 4px var(--navy-950);
+  }
+  .timeline-date{
+    font-family:var(--font-mono);
+    font-size:.72rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:.4rem;
+  }
+  .timeline-content h3{ font-size:1.35rem; }
+  .timeline-org{
+    font-family:var(--font-mono);
+    font-size:.82rem;
+    color:var(--ink-low);
+    margin-top:.25rem;
+  }
+  .timeline-content ul{ margin-top:1rem; display:flex; flex-direction:column; gap:.55rem; }
+  .timeline-content li{
+    position:relative;
+    padding-left:1.1rem;
+    font-size:.95rem;
+    color:var(--ink-mid);
+  }
+  .timeline-content li::before{
+    content:'';
+    position:absolute; left:0; top:.55em;
+    width:5px; height:5px;
+    background:var(--cyan-dim);
+    border-radius:1px;
+    transform:rotate(45deg);
+  }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:1.5rem; }
+  .edu-card{
+    background:var(--navy-950);
+    border:1px solid var(--navy-700);
+    border-radius:var(--radius);
+    padding:1.75rem;
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .section.alt .edu-card{ background:var(--navy-800); }
+  .edu-card:hover{ border-color:var(--cyan-dim); transform:translateY(-3px); }
+  .edu-card .timeline-date{ margin-bottom:.6rem; }
+  .edu-card h3{ font-size:1.15rem; line-height:1.35; }
+  .edu-card .edu-org{ font-family:var(--font-mono); font-size:.8rem; color:var(--ink-low); margin-top:.5rem; }
+  .edu-score{ margin-top:.9rem; font-family:var(--font-mono); font-size:.85rem; color:var(--gold); }
+  .coursework{ display:flex; flex-wrap:wrap; gap:.45rem; margin-top:1.25rem; }
+  .coursework span{
+    font-family:var(--font-mono);
+    font-size:.68rem;
+    letter-spacing:.03em;
+    color:var(--ink-low);
+    border:1px solid var(--navy-700);
+    border-radius:4px;
+    padding:.28rem .55rem;
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .filter-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:.7rem;
+    margin-bottom:2.5rem;
+  }
+  .filter-btn{
+    font-family:var(--font-mono);
+    font-size:.75rem;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    padding:.55rem 1.1rem;
+    border-radius:100px;
+    border:1px solid var(--navy-700);
+    background:transparent;
+    color:var(--ink-low);
+    cursor:pointer;
+    transition:all .2s ease;
+  }
+  .filter-btn:hover{ color:var(--ink-hi); border-color:var(--cyan-dim); }
+  .filter-btn.active{ background:var(--cyan); color:var(--navy-950); border-color:var(--cyan); font-weight:600; }
+
+  .project-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(320px, 1fr));
+    gap:1.5rem;
+  }
+  .project-card{
+    background:var(--navy-950);
+    border:1px solid var(--navy-700);
+    border-radius:var(--radius);
+    padding:1.75rem;
+    display:flex;
+    flex-direction:column;
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .section.alt .project-card{ background:var(--navy-800); }
+  .project-card:hover{ border-color:var(--cyan-dim); transform:translateY(-4px); }
+  .project-card.hidden{ display:none; }
+  .project-tag{
+    align-self:flex-start;
+    font-family:var(--font-mono);
+    font-size:.66rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    padding:.2rem .55rem;
+    border-radius:4px;
+    margin-bottom:1rem;
+  }
+  .project-tag.technical{ background:rgba(63,224,232,.1); color:var(--cyan); }
+  .project-tag.content{ background:rgba(232,184,75,.12); color:var(--gold); }
+  .project-tag.leadership{ background:rgba(170,182,204,.1); color:var(--ink-mid); }
+  .project-card h3{ font-size:1.2rem; line-height:1.3; }
+  .project-meta{
+    font-family:var(--font-mono);
+    font-size:.72rem;
+    color:var(--ink-low);
+    margin-top:.5rem;
+  }
+  .project-card ul{ margin-top:1rem; display:flex; flex-direction:column; gap:.5rem; flex-grow:1; }
+  .project-card li{
+    position:relative;
+    padding-left:1.05rem;
+    font-size:.88rem;
+    color:var(--ink-mid);
+  }
+  .project-card li::before{
+    content:'';
+    position:absolute; left:0; top:.5em;
+    width:5px; height:5px;
+    background:var(--cyan-dim);
+    border-radius:1px;
+    transform:rotate(45deg);
+  }
+  .project-metric{
+    margin-top:1.25rem;
+    font-family:var(--font-mono);
+    font-size:.78rem;
+    color:var(--gold);
+    border-top:1px dashed var(--navy-700);
+    padding-top:.9rem;
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{ display:grid; grid-template-columns:repeat(2, 1fr); gap:2rem 3rem; }
+  .skill-group h3{
+    font-family:var(--font-mono);
+    font-size:.78rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--ink-low);
+    font-weight:500;
+    margin-bottom:1rem;
+    padding-bottom:.7rem;
+    border-bottom:1px solid var(--navy-700);
+  }
+  .chip-row{ display:flex; flex-wrap:wrap; gap:.55rem; }
+  .chip{
+    font-family:var(--font-mono);
+    font-size:.78rem;
+    color:var(--ink-mid);
+    background:var(--navy-950);
+    border:1px solid var(--navy-700);
+    border-radius:5px;
+    padding:.4rem .7rem;
+    transition:border-color .2s ease, color .2s ease;
+  }
+  .section.alt .chip{ background:var(--navy-900); }
+  .chip:hover{ border-color:var(--cyan-dim); color:var(--ink-hi); }
+  .also-brings{
+    margin-top:3rem;
+    padding-top:2rem;
+    border-top:1px solid var(--navy-700);
+  }
+  .also-brings p{
+    font-family:var(--font-mono);
+    font-size:.72rem;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--ink-low);
+    margin-bottom:.9rem;
+  }
+
+  /* ---------- ACHIEVEMENTS ---------- */
+  .stat-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1.25rem;
+  }
+  .stat-card{
+    background:var(--navy-950);
+    border:1px solid var(--navy-700);
+    border-radius:var(--radius);
+    padding:1.75rem 1.5rem;
+    position:relative;
+    overflow:hidden;
+  }
+  .section.alt .stat-card{ background:var(--navy-800); }
+  .stat-card::before{
+    content:'';
+    position:absolute; top:0; left:0; right:0; height:2px;
+    background:linear-gradient(90deg, var(--cyan), transparent);
+  }
+  .stat-num{
+    font-family:var(--font-mono);
+    font-size:clamp(2rem, 3vw, 2.6rem);
+    color:var(--gold);
+    font-weight:600;
+    letter-spacing:-.02em;
+  }
+  .stat-label{
+    margin-top:.6rem;
+    font-size:.88rem;
+    color:var(--ink-mid);
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact-inner{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  .contact-inner h2{ font-size:clamp(2.2rem, 4vw, 3.4rem); max-width:14ch; }
+  .contact-sub{ margin-top:1.25rem; max-width:52ch; font-size:1.05rem; color:var(--ink-mid); }
+  .contact-links{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+    gap:1rem;
+    margin-top:2.75rem;
+    width:100%;
+  }
+  .contact-card{
+    border:1px solid var(--navy-700);
+    border-radius:var(--radius);
+    padding:1.25rem 1.4rem;
+    display:flex;
+    flex-direction:column;
+    gap:.35rem;
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .contact-card:hover{ border-color:var(--cyan); transform:translateY(-3px); }
+  .contact-card .label{
+    font-family:var(--font-mono);
+    font-size:.68rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--cyan);
+  }
+  .contact-card .value{ color:var(--ink-hi); font-size:.98rem; word-break:break-word; }
+
+  footer{
+    margin-top:5rem;
+    padding-top:2rem;
+    border-top:1px solid var(--navy-700);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:1rem;
+    font-family:var(--font-mono);
+    font-size:.75rem;
+    color:var(--ink-low);
+    width:100%;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:900px){
+    .nav-links{ display:none; }
+    .nav-toggle{ display:flex; }
+    .hero-content{ grid-template-columns:1fr; }
+    .hero-portrait{ order:-1; justify-content:flex-start; }
+    .hero-portrait img{ width:180px; height:180px; }
+    .about-grid{ grid-template-columns:1fr; }
+    .edu-grid{ grid-template-columns:1fr; }
+    .skills-grid{ grid-template-columns:1fr; }
+    .stat-grid{ grid-template-columns:repeat(2, 1fr); }
+  }
+  @media (max-width:560px){
+    .stat-grid{ grid-template-columns:1fr; }
+    .hero-meta span:not(:last-child)::after{ display:none; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .wave-primary, .wave-secondary, .status-dot{ animation:none !important; }
+    .reveal{ opacity:1; transform:none; transition:none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <span class="nav-mark">[SC]</span>
+  <div class="nav-links" id="navLinks">
+    <a href="#about" data-nav="about">About</a>
+    <a href="#experience" data-nav="experience">Experience</a>
+    <a href="#education" data-nav="education">Education</a>
+    <a href="#projects" data-nav="projects">Projects</a>
+    <a href="#skills" data-nav="skills">Skills</a>
+    <a href="#achievements" data-nav="achievements">Achievements</a>
+    <a href="#contact" data-nav="contact">Contact</a>
+  </div>
+  <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about">About</a>
+  <a href="#experience">Experience</a>
+  <a href="#education">Education</a>
+  <a href="#projects">Projects</a>
+  <a href="#skills">Skills</a>
+  <a href="#achievements">Achievements</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<header class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true">
+    <svg viewBox="0 0 1000 240" preserveAspectRatio="xMidYMid meet">
+      <path class="wave-primary" d="M0,120 C41,60 83,60 125,120 C167,180 208,180 250,120 C292,60 333,60 375,120 C417,180 458,180 500,120 C542,60 583,60 625,120 C667,180 708,180 750,120 C792,60 833,60 875,120 C917,180 958,180 1000,120"
+        fill="none" stroke="#3FE0E8" stroke-width="1.6" stroke-dasharray="6 6" opacity="0.45"/>
+      <path class="wave-secondary" d="M0,120 C21,95 42,95 62,120 C83,145 104,145 125,120 C146,95 167,95 187,120 C208,145 229,145 250,120 C271,95 292,95 312,120 C333,145 354,145 375,120 C396,95 417,95 437,120 C458,145 479,145 500,120 C521,95 542,95 562,120 C583,145 604,145 625,120 C646,95 667,95 687,120 C708,145 729,145 750,120 C771,95 792,95 812,120 C833,145 854,145 875,120 C896,95 917,95 937,120 C958,145 979,145 1000,120"
+        fill="none" stroke="#E8B84B" stroke-width="1.2" opacity="0.22"/>
+      <circle r="4.5" fill="#E8B84B" style="filter:drop-shadow(0 0 5px rgba(232,184,75,.8))">
+        <animateMotion dur="7s" repeatCount="indefinite" rotate="auto">
+          <mpath href="#waveMotionPath"/>
+        </animateMotion>
+      </circle>
+      <path id="waveMotionPath" d="M0,120 C41,60 83,60 125,120 C167,180 208,180 250,120 C292,60 333,60 375,120 C417,180 458,180 500,120 C542,60 583,60 625,120 C667,180 708,180 750,120 C792,60 833,60 875,120 C917,180 958,180 1000,120" fill="none" stroke="none"/>
+    </svg>
+  </div>
+  <div class="container hero-content">
+    <div class="hero-text">
+      <p class="status-line"><span class="status-dot"></span> Open to core ECE, embedded &amp; technical communication roles</p>
+      <h1>Shristi Chandel</h1>
+      <p class="hero-role">Electronics &amp; Communication Engineering · Embedded Systems · Analog Design · Technical Content</p>
+      <p class="hero-sub">I take circuits from equation to oscilloscope — then explain the whole journey clearly enough that anyone can follow it.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="mailto:shristi.chandel04@gmail.com">Email Me</a>
+        <a class="btn btn-ghost" href="#projects">See the Work</a>
+      </div>
+      <div class="hero-meta">
+        <span>Lucknow, Uttar Pradesh</span>
+        <span>B.Tech ECE · 2022–2026</span>
+        <span>90+ articles · 100K+ readers</span>
+      </div>
+    </div>
+    <div class="hero-portrait">
+      <img src="shristi-portrait.jpg" alt="Shristi Chandel — Electronics & Communication Engineer" />
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section class="section about" id="about">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="designator">U1</span>
+      <h2>About</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I'm an Electronics &amp; Communication Engineering graduate who's spent the last four years moving between two worlds that don't usually share a desk: <strong>analog circuit design</strong> and <strong>technical storytelling</strong>.</p>
+        <p>On one side, that's meant deriving oscillation conditions by hand, running them through PSpice and LTspice, then soldering the same circuit to see if the hardware agrees with the math. On the other, it's meant turning that same complexity into articles, presentations, and lessons that land with someone hearing it for the first time.</p>
+        <p>I'm looking for a place where both of those skills are useful at once — core ECE and embedded roles, or communication-adjacent work where technical fluency actually matters.</p>
+      </div>
+      <div class="about-sidebar reveal">
+        <div class="about-portrait">
+          <img src="shristi-portrait.jpg" alt="Shristi Chandel" />
+        </div>
+        <dl class="spec-sheet">
+          <div class="spec-row"><dt>Location</dt><dd>Lucknow, Uttar Pradesh (originally Banaras)</dd></div>
+          <div class="spec-row"><dt>Education</dt><dd>B.Tech ECE, University of Lucknow (2022–2026)</dd></div>
+          <div class="spec-row"><dt>Core focus</dt><dd>Analog circuit design · Embedded systems · Technical communication</dd></div>
+          <div class="spec-row"><dt>Languages</dt><dd>English (fluent) · Hindi (native)</dd></div>
+          <div class="spec-row"><dt>Status</dt><dd>Actively seeking core ECE, embedded &amp; content-adjacent roles</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section alt" id="experience">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="designator">U2</span>
+      <h2>Experience</h2>
+    </div>
+    <div class="timeline">
+
+      <div class="timeline-item reveal">
+        <div class="timeline-node"></div>
+        <div class="timeline-content">
+          <div class="timeline-date">May 2025 – Nov 2025</div>
+          <h3>Technical Content Lead / Creator</h3>
+          <p class="timeline-org">Nuvexic</p>
+          <ul>
+            <li>Wrote and shipped 90+ technical articles across engineering, AI, automation, and emerging technology, reaching 100K+ readers.</li>
+            <li>Turned dense technical subjects into explanations built for students, beginners, and general audiences.</li>
+            <li>Ran review cycles and content trackers, coordinating with editors, contributors, and remote teams on deadlines.</li>
+            <li>Worked across Notion, GitHub, Canva, MS Office, and Google Analytics to manage the full publishing pipeline.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-node"></div>
+        <div class="timeline-content">
+          <div class="timeline-date">6 Weeks, 2025</div>
+          <h3>Summer Intern — Railway Automation &amp; Signaling</h3>
+          <p class="timeline-org">Indian Railways, Signaling Division</p>
+          <ul>
+            <li>Studied relay-based interlocking, track circuits, and how signaling systems coordinate safe train movement.</li>
+            <li>Built a miniature Arduino working model demonstrating relay interlocking and automated signaling logic.</li>
+            <li>Documented the full project and independently presented it at college.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-node"></div>
+        <div class="timeline-content">
+          <div class="timeline-date">2024 – 2026</div>
+          <h3>Freelance Home Tutor &amp; Student Mentor</h3>
+          <p class="timeline-org">Independent</p>
+          <ul>
+            <li>Delivered 80+ personalized sessions in electronics, science, mathematics, and coding.</li>
+            <li>Adapted teaching methods to individual learning levels and tracked recurring conceptual gaps.</li>
+            <li>Managed scheduling, follow-ups, and academic guidance independently.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section" id="education">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="designator">U3</span>
+      <h2>Education</h2>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <div class="timeline-date">2022 – 2026</div>
+        <h3>B.Tech, Electronics &amp; Communication Engineering</h3>
+        <p class="edu-org">Faculty of Engineering &amp; Technology, University of Lucknow, New Campus</p>
+        <div class="coursework">
+          <span>Analog Electronics</span><span>Digital Electronics</span><span>Signals &amp; Systems</span>
+          <span>DSP</span><span>VLSI / Digital Design</span><span>Electronic Instrumentation</span>
+          <span>Communication Systems</span><span>Embedded Systems</span><span>Wireless Communication</span>
+          <span>AI/ML Fundamentals</span><span>Big Data Fundamentals</span>
+        </div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="timeline-date">2021</div>
+        <h3>Senior Secondary — CBSE Class XII</h3>
+        <p class="edu-org">Central Hindu Girls School (BHU)</p>
+        <p class="edu-score">73.2%</p>
+      </div>
+      <div class="edu-card reveal">
+        <div class="timeline-date">2019</div>
+        <h3>Secondary — CBSE Class X</h3>
+        <p class="edu-org">Central Hindu Girls School (BHU)</p>
+        <p class="edu-score">76.8%</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section alt" id="projects">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="designator">U4</span>
+      <h2>Projects</h2>
+    </div>
+
+    <div class="filter-row reveal">
+      <button class="filter-btn active" data-filter="all">All Work</button>
+      <button class="filter-btn" data-filter="technical">Technical</button>
+      <button class="filter-btn" data-filter="content">Content &amp; Comms</button>
+      <button class="filter-btn" data-filter="leadership">Leadership</button>
+    </div>
+
+    <div class="project-grid" id="projectGrid">
+
+      <article class="project-card reveal" data-cat="technical">
+        <span class="project-tag technical">Technical</span>
+        <h3>Third-Order Sinusoidal Oscillator (VCCCII / AD844)</h3>
+        <p class="project-meta">Final-Year Major Project · 2025–2026 · PSpice, LTspice, hardware</p>
+        <ul>
+          <li>Derived the oscillation condition and frequency expression for a VCCCII-based RC oscillator, then mapped it to an AD844 hardware build.</li>
+          <li>Validated tunable operation from simulation through to a soldered prototype, comparing theory, simulation, and hardware at each step.</li>
+          <li>Led a 3-member team through research, simulation, hardware testing, and documentation.</li>
+        </ul>
+        <p class="project-metric">↳ 0.45–1.06 kHz tunable range</p>
+      </article>
+
+      <article class="project-card reveal" data-cat="technical">
+        <span class="project-tag technical">Technical</span>
+        <h3>Railway Automation &amp; Signaling</h3>
+        <p class="project-meta">Industrial Internship · 6 weeks, 2025 · Arduino, relays, sensors</p>
+        <ul>
+          <li>Modeled relay-based interlocking and automated signal flow using Arduino, sensors, and servo motors.</li>
+          <li>Documented the working model end-to-end and presented it independently at college.</li>
+        </ul>
+      </article>
+
+      <article class="project-card reveal" data-cat="technical">
+        <span class="project-tag technical">Technical</span>
+        <h3>Sunflower Smart Solar Tracker</h3>
+        <p class="project-meta">Mini Project · 2024/2025 · Arduino UNO, LDR, ESP8266</p>
+        <ul>
+          <li>Built a dual-axis tracking system that follows the strongest light source using LDR sensors and servo motors.</li>
+          <li>Logged data over IoT via ESP8266 and benchmarked performance against a fixed panel.</li>
+        </ul>
+        <p class="project-metric">↳ ~18% simulated efficiency gain</p>
+      </article>
+
+      <article class="project-card reveal" data-cat="technical">
+        <span class="project-tag technical">Technical</span>
+        <h3>API Mock &amp; Test Automation</h3>
+        <p class="project-meta">Software Project · 2025 · Node.js, n8n, Jest</p>
+        <ul>
+          <li>Mocked 5+ real-world API endpoints with Node.js and n8n, then covered them with Jest unit tests.</li>
+          <li>Used automated testing to catch issues earlier and speed up debugging.</li>
+        </ul>
+      </article>
+
+      <article class="project-card reveal" data-cat="technical">
+        <span class="project-tag technical">Technical</span>
+        <h3>Electronic Skin Sensors</h3>
+        <p class="project-meta">Academic Seminar</p>
+        <ul>
+          <li>Researched wearable e-skin sensor technology and built it into a structured academic presentation.</li>
+          <li>Presented the topic to 50+ attendees at college.</li>
+        </ul>
+      </article>
+
+      <article class="project-card reveal" data-cat="technical">
+        <span class="project-tag technical">Technical</span>
+        <h3>RGB LED Color-Changing Pendant</h3>
+        <p class="project-meta">Embedded Concept · Arduino, PWM · In progress</p>
+        <ul>
+          <li>Prototyping an Arduino-driven RGB pendant, using PWM to shape smooth, controllable color transitions.</li>
+          <li>Exploring the conversion from breadboard concept to a wearable form factor.</li>
+        </ul>
+      </article>
+
+      <article class="project-card reveal" data-cat="content">
+        <span class="project-tag content">Content</span>
+        <h3>Nuvexic Technical Content</h3>
+        <p class="project-meta">Technical Content Lead · May–Nov 2025</p>
+        <ul>
+          <li>90+ published articles across engineering, AI, and emerging technology.</li>
+          <li>Simplified complex subjects for students, beginners, and general readers.</li>
+        </ul>
+        <p class="project-metric">↳ 100K+ readers reached</p>
+      </article>
+
+      <article class="project-card reveal" data-cat="content">
+        <span class="project-tag content">Content</span>
+        <h3>Freelance Tutoring &amp; Mentoring</h3>
+        <p class="project-meta">2024 – 2026</p>
+        <ul>
+          <li>80+ sessions helping students work through electronics, science, math, and coding.</li>
+          <li>Built patience, active listening, and the ability to explain technical ideas simply.</li>
+        </ul>
+      </article>
+
+      <article class="project-card reveal" data-cat="content">
+        <span class="project-tag content">Content</span>
+        <h3>@byshristii</h3>
+        <p class="project-meta">Personal Brand &amp; Content</p>
+        <ul>
+          <li>Plans content calendars, visuals, and captions for an audience-first Instagram brand.</li>
+          <li>Tracks engagement and performance feedback to refine what's working.</li>
+        </ul>
+      </article>
+
+      <article class="project-card reveal" data-cat="content">
+        <span class="project-tag content">Content</span>
+        <h3>Digital Scrapbook &amp; Visual Content</h3>
+        <p class="project-meta">Creative Work · Canva</p>
+        <ul>
+          <li>An interactive, Instagram-style visual scrapbook exploring design and storytelling outside of engineering.</li>
+        </ul>
+      </article>
+
+      <article class="project-card reveal" data-cat="leadership">
+        <span class="project-tag leadership">Leadership</span>
+        <h3>Final-Year Project Lead</h3>
+        <p class="project-meta">2025 – 2026</p>
+        <ul>
+          <li>Coordinated a 3-member project team: task allocation, weekly reviews, and oversight from simulation through presentation.</li>
+        </ul>
+      </article>
+
+      <article class="project-card reveal" data-cat="leadership">
+        <span class="project-tag leadership">Leadership</span>
+        <h3>Sports Team Head</h3>
+        <p class="project-meta">Warriors Academy of Martial Arts, Varanasi</p>
+        <ul>
+          <li>Led team coordination and competition logistics, building responsibility and teamwork.</li>
+        </ul>
+      </article>
+
+      <article class="project-card reveal" data-cat="leadership">
+        <span class="project-tag leadership">Leadership</span>
+        <h3>Core Team Member — FRAMEZ Photography Club</h3>
+        <p class="project-meta">Extracurricular</p>
+        <ul>
+          <li>Supported event coverage and visual documentation as part of a creative team.</li>
+        </ul>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section" id="skills">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="designator">U5</span>
+      <h2>Skills</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-group reveal">
+        <h3>Analog &amp; Digital Electronics</h3>
+        <div class="chip-row">
+          <span class="chip">Analog Circuit Design</span><span class="chip">Op-Amp Circuits</span>
+          <span class="chip">VCCCII / Current Conveyors</span><span class="chip">Oscillator Design</span>
+          <span class="chip">Signal Processing</span><span class="chip">Electronic Instrumentation</span>
+          <span class="chip">VLSI / Digital Design</span><span class="chip">Power Supply Design</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h3>Embedded Systems &amp; Hardware</h3>
+        <div class="chip-row">
+          <span class="chip">Arduino / Arduino UNO</span><span class="chip">8085 Microcontroller</span>
+          <span class="chip">Sensor Interfacing (LDR/IR/Ultrasonic)</span><span class="chip">Servo &amp; Motor Control</span>
+          <span class="chip">ESP8266 / IoT</span><span class="chip">PCB Design &amp; Soldering</span>
+          <span class="chip">Breadboard Prototyping</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h3>Programming &amp; Development</h3>
+        <div class="chip-row">
+          <span class="chip">C</span><span class="chip">Embedded C</span><span class="chip">JavaScript</span>
+          <span class="chip">HTML / CSS</span><span class="chip">Python (basics)</span><span class="chip">VHDL</span>
+          <span class="chip">Node.js</span><span class="chip">Jest</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h3>Simulation &amp; Engineering Tools</h3>
+        <div class="chip-row">
+          <span class="chip">MATLAB / Simulink</span><span class="chip">LTspice</span><span class="chip">PSpice</span>
+          <span class="chip">OrCAD</span><span class="chip">Tinkercad</span><span class="chip">LaTeX</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h3>Software &amp; Creative Tools</h3>
+        <div class="chip-row">
+          <span class="chip">MS Office</span><span class="chip">Google Sheets</span><span class="chip">Canva</span>
+          <span class="chip">Notion</span><span class="chip">Git / GitHub</span><span class="chip">Figma</span>
+          <span class="chip">Google Analytics</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h3>Data &amp; Analytical</h3>
+        <div class="chip-row">
+          <span class="chip">Quantitative Analysis</span><span class="chip">Result Comparison</span>
+          <span class="chip">Simulation-to-Hardware Validation</span><span class="chip">Technical Documentation</span>
+          <span class="chip">Performance Tracking</span>
+        </div>
+      </div>
+    </div>
+    <div class="also-brings reveal">
+      <p>Also brings</p>
+      <div class="chip-row">
+        <span class="chip">Technical Communication</span><span class="chip">Cross-Team Coordination</span>
+        <span class="chip">Stakeholder Communication</span><span class="chip">Rapport Building</span>
+        <span class="chip">Deadline Management</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="section alt" id="achievements">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="designator">U6</span>
+      <h2>Achievements</h2>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card reveal">
+        <div class="stat-num">90+</div>
+        <div class="stat-label">Technical articles authored at Nuvexic</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-num">100K+</div>
+        <div class="stat-label">Readers reached through technical content</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-num">80+</div>
+        <div class="stat-label">Personalized tutoring &amp; mentoring sessions</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-num">~18%</div>
+        <div class="stat-label">Simulated efficiency gain, Solar Tracker</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Team members led on final-year project</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Independent presentations delivered at college</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact-section" id="contact">
+  <div class="container contact-inner">
+    <span class="designator reveal">U7</span>
+    <h2 class="reveal">Let's talk</h2>
+    <p class="contact-sub reveal">Open to core ECE and embedded roles, technical content and communication work, or a conversation about tutoring collaborations. I reply quickly — reach out however's easiest.</p>
+    <div class="contact-links reveal">
+      <a class="contact-card" href="mailto:shristi.chandel04@gmail.com">
+        <span class="label">Email</span>
+        <span class="value">shristi.chandel04@gmail.com</span>
+      </a>
+      <a class="contact-card" href="tel:+917752836868">
+        <span class="label">Phone</span>
+        <span class="value">+91 77528 36868</span>
+      </a>
+      <a class="contact-card" href="https://linkedin.com/in/shristi-chandel4/" target="_blank" rel="noopener">
+        <span class="label">LinkedIn</span>
+        <span class="value">linkedin.com/in/shristi-chandel4</span>
+      </a>
+      <a class="contact-card" href="https://github.com/shristi-oss" target="_blank" rel="noopener">
+        <span class="label">GitHub</span>
+        <span class="value">github.com/shristi-oss</span>
+      </a>
+    </div>
+    <footer>
+      <span>Shristi Chandel · Lucknow, India</span>
+      <span>// signal end</span>
+    </footer>
+  </div>
+</section>
+
+<script>
+  // Nav scroll state
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive:true });
+
+  // Mobile menu
+  const navToggle = document.getElementById('navToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  navToggle.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open);
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Scroll spy
+  const sections = document.querySelectorAll('.section, .hero');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const spyObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.dataset.nav === id);
+        });
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  sections.forEach(s => { if (s.id) spyObserver.observe(s); });
+
+  // Reveal on scroll
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // Project filters
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const projectCards = document.querySelectorAll('.project-card');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      projectCards.forEach(card => {
+        const match = filter === 'all' || card.dataset.cat === filter;
+        card.classList.toggle('hidden', !match);
+      });
+    });
+  });
+
+  // Respect reduced motion for SMIL
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('animateMotion').forEach(el => el.remove());
+  }
+</script>
+
+</body>
+</html>
